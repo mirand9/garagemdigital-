@@ -191,11 +191,6 @@ formularioManutencao.addEventListener("submit", event => {
         return;
     }
 
-    if (quilometragem > Number(veiculo.quilometragem || 0)) {
-    alert("A quilometragem da manutenção não pode ser maior que a quilometragem atual do veículo. Atualize a quilometragem do veículo, se necessário.");
-    return;
-}
-
     if (proximaKm !== null &&
         (!Number.isFinite(proximaKm) || proximaKm <= quilometragem)) {
         alert("A próxima quilometragem deve ser maior que a quilometragem da manutenção.");
