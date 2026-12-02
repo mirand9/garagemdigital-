@@ -1,4 +1,3 @@
-
 const CHAVE_MANUTENCOES = "garagem_manutencoes";
 
 const formularioManutencao =
@@ -78,8 +77,6 @@ function obterNomeVeiculo(id) {
         : "Veículo não encontrado";
 }
 
-
-
 function carregarVeiculosSelect() {
     const select = document.getElementById("manutencao-veiculo");
     const veiculos = obterVeiculosManutencao();
@@ -108,8 +105,6 @@ function carregarVeiculosSelect() {
         select.value = selecionado;
     }
 }
-
-
 
 function abrirFormularioManutencao() {
     formularioManutencao.reset();
@@ -145,8 +140,6 @@ document.getElementById("abrir-form-manutencao")
 
 document.getElementById("cancelar-manutencao")
     .addEventListener("click", fecharFormularioManutencao);
-
-
 
 formularioManutencao.addEventListener("submit", event => {
     event.preventDefault();
@@ -202,7 +195,6 @@ formularioManutencao.addEventListener("submit", event => {
     alert("A quilometragem da manutenção não pode ser maior que a quilometragem atual do veículo. Atualize a quilometragem do veículo, se necessário.");
     return;
 }
-    
 
     if (proximaKm !== null &&
         (!Number.isFinite(proximaKm) || proximaKm <= quilometragem)) {
@@ -258,8 +250,6 @@ formularioManutencao.addEventListener("submit", event => {
     }
 });
 
-
-
 function editarManutencao(id) {
     const manutencao = obterManutencoes()
         .find(item => item.id === id);
@@ -298,8 +288,6 @@ function editarManutencao(id) {
     containerFormManutencao.classList.remove("hidden");
 }
 
-
-
 function excluirManutencao(id) {
     if (!confirm("Deseja excluir esta manutenção?")) return;
 
@@ -314,8 +302,6 @@ function excluirManutencao(id) {
         atualizarDashboard();
     }
 }
-
-
 
 function obterStatusRevisao(manutencao) {
     const veiculo = obterVeiculosManutencao()
@@ -430,8 +416,6 @@ function renderizarAlertasManutencao() {
     });
 }
 
-
-
 function criarCelula(texto) {
     const td = document.createElement("td");
     td.textContent = texto;
@@ -511,8 +495,6 @@ function renderizarManutencoes() {
 
     renderizarAlertasManutencao();
 }
-
-
 
 carregarVeiculosSelect();
 renderizarManutencoes();

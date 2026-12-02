@@ -1,5 +1,3 @@
-
-
 const CHAVE_MOTORISTAS = "garagem_motoristas";
 
 const formMotorista = document.getElementById("form-motorista");
@@ -21,8 +19,6 @@ const camposMotorista = {
     emergenciaTelefone: document.getElementById("motorista-emergencia-telefone"),
     observacoes: document.getElementById("motorista-observacoes")
 };
-
-
 
 function obterMotoristas() {
     try {
@@ -49,8 +45,6 @@ function salvarMotoristas(motoristas) {
         return false;
     }
 }
-
-
 
 function apenasDigitos(valor) {
     return String(valor || "").replace(/\D/g, "");
@@ -138,8 +132,6 @@ function telefoneValido(telefone) {
     return tamanho === 10 || tamanho === 11;
 }
 
-
-
 camposMotorista.cpf.addEventListener("input", () => {
     camposMotorista.cpf.value = mascararCpf(camposMotorista.cpf.value);
 });
@@ -158,8 +150,6 @@ camposMotorista.cnh.addEventListener("input", () => {
     camposMotorista.cnh.value =
         apenasDigitos(camposMotorista.cnh.value).slice(0, 11);
 });
-
-
 
 function statusCnh(validade) {
     if (!validade) {
@@ -191,7 +181,6 @@ function statusCnh(validade) {
     return { classe: "valida", texto: "CNH válida" };
 }
 
-
 function avisoCnhMotorista(motoristaId) {
     const motorista = obterMotoristas()
         .find(item => item.id === motoristaId);
@@ -205,8 +194,6 @@ function avisoCnhMotorista(motoristaId) {
 
     return "";
 }
-
-
 
 function abrirFormularioMotorista() {
     formMotorista.reset();
@@ -231,8 +218,6 @@ document.getElementById("abrir-form-motorista")
 
 document.getElementById("cancelar-motorista")
     .addEventListener("click", fecharFormularioMotorista);
-
-
 
 formMotorista.addEventListener("submit", event => {
     event.preventDefault();
@@ -319,11 +304,10 @@ formMotorista.addEventListener("submit", event => {
 
     fecharFormularioMotorista();
 
-    
     renderizarVeiculos();
+
+    if (typeof atualizarDashboard === "function") atualizarDashboard();
 });
-
-
 
 function editarMotorista(id) {
     const motorista = obterMotoristas().find(item => item.id === id);
@@ -350,8 +334,6 @@ function editarMotorista(id) {
     camposMotorista.nome.focus();
 }
 
-
-
 function excluirMotorista(id) {
     const motorista = obterMotoristas().find(item => item.id === id);
 
@@ -376,9 +358,9 @@ function excluirMotorista(id) {
 
     salvarVeiculos(veiculos);
     renderizarVeiculos();
+
+    if (typeof atualizarDashboard === "function") atualizarDashboard();
 }
-
-
 
 function renderizarAlertasMotoristas(motoristas) {
     alertasMotoristas.innerHTML = "";
@@ -411,8 +393,6 @@ function renderizarAlertasMotoristas(motoristas) {
         alertasMotoristas.appendChild(alerta);
     });
 }
-
-
 
 function criarInfoMotorista(rotulo, valor, larga = false) {
     const bloco = document.createElement("div");
@@ -538,6 +518,5 @@ function renderizarMotoristas() {
         listaMotoristas.appendChild(card);
     });
 }
-
 
 renderizarVeiculos();

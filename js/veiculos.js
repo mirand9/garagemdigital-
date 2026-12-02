@@ -100,7 +100,6 @@ formulario.addEventListener("submit", event => {
     }
 
     const veiculos = obterVeiculos();
-    // Avisa se o motorista escolhido está com a CNH vencida
     const anterior = id ? veiculos.find(item => item.id === id) : null;
     const motoristaMudou = !anterior || anterior.motoristaId !== veiculo.motoristaId;
 
@@ -196,6 +195,100 @@ function criarInfoVeiculo(rotulo, valor) {
     return bloco;
 }
 
+function iniciaisDoNome(nome) {
+    const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+
+    if (partes.length === 0) return "?";
+
+    const primeira = partes[0][0];
+    const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
+
+    return (primeira + ultima).toUpperCase();
+}
+
+function criarSeletorMotorista(veiculo) {
+    const motoristas = typeof obterMotoristas === "function"
+        ? obterMotoristas()
+        : [];
+
+    const atual = motoristas.find(item => item.id === veiculo.motoristaId);
+
+    const bloco = document.createElement("div");
+    bloco.className = "info-larga";
+
+    const legenda = document.createElement("span");
+    legenda.textContent = "Motorista";
+
+    const caixa = document.createElement("div");
+    caixa.className = "seletor-motorista" + (atual ? "" : " vazio");
+
+    const avatar = document.createElement("div");
+    avatar.className = "seletor-avatar";
+    avatar.textContent = atual ? iniciaisDoNome(atual.nome) : "+";
+
+    const nome = document.createElement("strong");
+    nome.className = "seletor-nome";
+    nome.textContent = atual ? atual.nome : "Atribuir motorista";
+
+    const seta = document.createElement("div");
+    seta.className = "seletor-seta";
+    seta.textContent = "▾";
+
+    const select = document.createElement("select");
+    select.className = "seletor-select";
+    select.setAttribute("aria-label", `Motorista de ${veiculo.marca} ${veiculo.modelo}`);
+
+    const inicial = document.createElement("option");
+    inicial.value = "";
+    inicial.textContent = "Sem motorista";
+    select.appendChild(inicial);
+
+    motoristas.forEach(motorista => {
+        const opcao = document.createElement("option");
+        opcao.value = motorista.id;
+        opcao.textContent = motorista.nome;
+        select.appendChild(opcao);
+    });
+
+    select.value = atual ? atual.id : "";
+
+    select.addEventListener("change", () =>
+        atribuirMotorista(veiculo.id, select.value)
+    );
+
+    caixa.append(avatar, nome, seta, select);
+    bloco.append(legenda, caixa);
+
+    return bloco;
+}
+
+function atribuirMotorista(veiculoId, motoristaId) {
+    if (motoristaId && typeof avisoCnhMotorista === "function") {
+        const aviso = avisoCnhMotorista(motoristaId);
+
+        if (aviso && !confirm(aviso)) {
+            renderizarVeiculos();
+            return;
+        }
+    }
+
+    const veiculos = obterVeiculos();
+    const veiculo = veiculos.find(item => item.id === veiculoId);
+
+    if (!veiculo) return;
+
+    veiculo.motoristaId = motoristaId;
+
+    if (!salvarVeiculos(veiculos)) {
+        renderizarVeiculos();
+        return;
+    }
+
+    renderizarVeiculos();
+
+    if (typeof atualizarDashboard === "function") atualizarDashboard();
+}
+
 function renderizarVeiculos() {
     const veiculos = obterVeiculos();
     listaVeiculos.innerHTML = "";
@@ -228,7 +321,7 @@ function renderizarVeiculos() {
             criarInfoVeiculo("Combustível", veiculo.combustivel || "Não informado"),
             criarInfoVeiculo("Quilometragem", `${Number(veiculo.quilometragem || 0).toLocaleString("pt-BR")} km`),
             criarInfoVeiculo("Cor", veiculo.cor || "Não informada"),
-            criarInfoVeiculo("Motorista", nomeMotoristaDoVeiculo(veiculo.motoristaId))
+            criarSeletorMotorista(veiculo)
         );
 
         const acoes = document.createElement("div");

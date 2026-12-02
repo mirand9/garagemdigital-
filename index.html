@@ -16,7 +16,6 @@
 
 <div class="layout">
 
-    
     <aside class="sidebar">
         <div class="brand">
             <span class="brand-mark" aria-hidden="true">GD</span>
@@ -41,7 +40,6 @@
 
     <div class="conteudo">
 
-        
         <header>
             <div>
                 <h1>Garagem Digital</h1>
@@ -54,8 +52,6 @@
         </header>
 
         <main>
-
-           
 
             <section id="inicio" class="dashboard">
 
@@ -131,9 +127,6 @@
 
             </section>
 
-
-          
-
             <section id="garagem">
 
                 <div class="secao-header">
@@ -146,8 +139,6 @@
                         + Adicionar Veículo
                     </button>
                 </div>
-
-               
 
                 <div id="formulario-veiculo"
                      class="formulario-container hidden">
@@ -242,14 +233,9 @@
                     </form>
                 </div>
 
-                
-
                 <div id="lista-veiculos" class="veiculos-grid"></div>
 
             </section>
-
-
-           
 
             <section id="motoristas">
 
@@ -267,12 +253,8 @@
                     </button>
                 </div>
 
-               
-
                 <div id="alertas-motoristas"
                      class="alertas-manutencao"></div>
-
-               
 
                 <div id="formulario-motorista"
                      class="formulario-container hidden">
@@ -410,28 +392,17 @@
                     </form>
                 </div>
 
-               
-
                 <div id="lista-motoristas" class="veiculos-grid"></div>
 
             </section>
 
+            <section id="estatisticas">
 
-         
+                <h2>Estatísticas</h2>
 
-            <div class="dashboard-section">
-                <h3>Gasto por motorista </h3>
-
-                <p class="estat-nota">
-                    Soma as despesas e manutenções de todos os veículos atribuídos a cada motorista.
-                </p>
-
-                <ul id="gasto-motoristas" class="ranking"></ul>
-                
-                <p id="motoristas-vazio" class="mensagem-vazia hidden">
-                    Nenhum gasto registrado aida.
-                    </p>    
-            </div>
+                <p>
+                    Acompanhe os indicadores financeiros e o histórico
+                    de utilização dos seus veículos.
                 </p>
 
                 <div class="dashboard-cards">
@@ -462,18 +433,128 @@
 
                 </div>
 
-                <div class="dashboard-section">
-                    <h3>Resumo financeiro</h3>
-                    <p>
-                        Os valores devem ser calculados a partir dos
-                        registros de despesas e manutenções.
+                <div class="dashboard-section filtro-periodo">
+                    <div class="campo">
+                        <label for="filtro-periodo">Período</label>
+                        <select id="filtro-periodo">
+                            <option value="tudo">Tudo</option>
+                            <option value="mes">Este mês</option>
+                            <option value="3m">Últimos 3 meses</option>
+                            <option value="12m">Últimos 12 meses</option>
+                            <option value="ano">Este ano</option>
+                        </select>
+                    </div>
+
+                    <p class="estat-nota">
+                        O período vale para o total, a média mensal e os
+                        gastos por motorista e por forma de pagamento.
                     </p>
                 </div>
 
+                <div class="dashboard-cards resumo-cards">
+
+                    <article class="dashboard-card">
+                        <span>Este mês</span>
+                        <h3 id="resumo-mes-atual">R$ 0,00</h3>
+                        <p id="resumo-mes-variacao" class="variacao">—</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <span>Mês anterior</span>
+                        <h3 id="resumo-mes-anterior">R$ 0,00</h3>
+                        <p>Despesas e manutenções</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <span>Média mensal</span>
+                        <h3 id="resumo-media">R$ 0,00</h3>
+                        <p id="resumo-media-detalhe">—</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <span>Total no período</span>
+                        <h3 id="resumo-total">R$ 0,00</h3>
+                        <p id="resumo-total-periodo">Tudo</p>
+                    </article>
+
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Evolução mensal</h3>
+
+                    <p class="estat-legenda">
+                        <span class="chave chave-manutencao"></span> Manutenções
+                        <span class="chave chave-despesa"></span> Despesas
+                        <span class="estat-nota">· últimos 12 meses</span>
+                    </p>
+
+                    <div id="grafico-mensal" class="grafico-mensal"></div>
+
+                    <p id="mensal-vazio" class="mensagem-vazia hidden">
+                        Registre despesas ou manutenções para ver a evolução.
+                    </p>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Gasto por motorista</h3>
+
+                    <p class="estat-nota">
+                        Soma as despesas e manutenções dos veículos
+                        atualmente atribuídos a cada motorista.
+                    </p>
+
+                    <ul id="gasto-motoristas" class="ranking"></ul>
+
+                    <p id="motoristas-vazio" class="mensagem-vazia hidden">
+                        Nenhum gasto registrado no período.
+                    </p>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Gasto por forma de pagamento</h3>
+
+                    <p class="estat-nota">
+                        Considera só as despesas: as manutenções não
+                        registram a forma de pagamento.
+                    </p>
+
+                    <ul id="gasto-pagamento" class="ranking"></ul>
+
+                    <p id="pagamento-vazio" class="mensagem-vazia hidden">
+                        Nenhuma despesa registrada no período.
+                    </p>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Custo por km</h3>
+
+                    <p class="estat-nota">
+                        Estimativa por veículo: gastos a partir da primeira
+                        manutenção registrada (sem contar o valor dela)
+                        divididos pelos km rodados desde então.
+                    </p>
+
+                    <div class="tabela-scroll">
+                        <table class="tabela-manutencoes">
+                            <thead>
+                                <tr>
+                                    <th>Veículo</th>
+                                    <th>Motorista</th>
+                                    <th>Desde</th>
+                                    <th>Km rodados</th>
+                                    <th>Gasto no período</th>
+                                    <th>Custo por km</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpo-custo-km"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="custo-km-vazio" class="mensagem-vazia hidden">
+                        Cadastre um veículo para ver o custo por km.
+                    </p>
+                </div>
             </section>
-
-
-            
 
             <section id="manutencoes">
 
@@ -490,12 +571,8 @@
                     </button>
                 </div>
 
-            
-
                 <div id="alertas-manutencao"
                      class="alertas-manutencao"></div>
-
-                
 
                 <div id="formulario-manutencao"
                      class="formulario-container hidden">
@@ -616,8 +693,6 @@
                     </form>
                 </div>
 
-               
-
                 <div class="tabela-container">
 
                     <h3>Histórico de manutenções</h3>
@@ -653,9 +728,6 @@
 
             </section>
 
-
-           
-
             <section id="despesas">
 
                 <div class="secao-header">
@@ -671,8 +743,6 @@
                         + Nova despesa
                     </button>
                 </div>
-
-               
 
                 <div id="formulario-despesa"
                      class="formulario-container hidden">
@@ -787,8 +857,6 @@
 
                 </div>
 
-                DESPESAS
-
                 <div class="tabela-container">
                     <h3>Histórico de despesas</h3>
                     <div class="tabela-scroll">
@@ -816,7 +884,18 @@
 
             <section id="configuracoes">
                 <h2>Configurações</h2>
+                <p>Os dados deste projeto ficam salvos neste navegador, usando o armazenamento local.</p>
+                <p>Se limpar os dados do navegador, os registros poderão ser apagados.</p>
+                <p>Os dados pessoais dos motoristas (CPF, CNH, telefone e outros) também ficam apenas neste navegador. Evite usar este painel em computadores compartilhados.</p>
+
                 
+
+                    <p class="estat-nota">
+                        Atenção: o arquivo guarda CPF, CNH e telefones em
+                        texto simples. Guarde-o em local seguro e não o
+                        compartilhe.
+                    </p>
+                </div>
             </section>
 
         </main>
@@ -829,6 +908,7 @@
 <script src="./js/motoristas.js"></script>
 <script src="./js/dashboard.js"></script>
 <script src="./js/estatisticas.js"></script>
+<script src="./js/backup.js"></script>
 <script src="./js/navegacao.js"></script>
 
 </body>

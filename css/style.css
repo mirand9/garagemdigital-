@@ -1,38 +1,26 @@
-/* ========================================
-   GARAGEM DIGITAL — TEMA ESPORTIVO
-   Preto carbono, vermelho de competição,
-   tipografia condensada em caixa alta.
-======================================== */
-
 :root {
-    /* Superfícies */
     --bg-primary: #0c0d10;
     --bg-secondary: #14161a;
     --bg-sidebar: #08090b;
     --bg-card: #181a1f;
     --bg-card-hover: #20232a;
 
-    /* Acento */
     --accent: #f01e2c;
     --accent-hover: #ff3c49;
     --accent-dark: #b3121d;
     --accent-soft: rgba(240, 30, 44, 0.14);
 
-    /* Texto */
     --text-primary: #f4f5f7;
     --text-secondary: #a9aeb8;
     --text-muted: #6f7683;
 
-    /* Linhas */
     --border: #2a2e36;
     --border-strong: #3a3f4a;
 
-    /* Estados */
     --success: #22c55e;
     --danger: #ff4d4d;
     --warning: #ffb020;
 
-    /* Tipografia */
     --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
     --font-body: "Barlow", "Segoe UI", Arial, sans-serif;
 
@@ -80,18 +68,10 @@ h1, h2, h3 {
     line-height: 1.1;
 }
 
-/* ========================================
-   LAYOUT
-======================================== */
-
 .layout {
     display: flex;
     min-height: 100vh;
 }
-
-/* ========================================
-   MENU LATERAL
-======================================== */
 
 .sidebar {
     width: var(--sidebar-width);
@@ -117,8 +97,6 @@ h1, h2, h3 {
     height: 120px;
     background: linear-gradient(var(--accent), transparent);
 }
-
-/* Marca */
 
 .brand {
     display: flex;
@@ -220,20 +198,12 @@ h1, h2, h3 {
     border-left-color: var(--accent);
 }
 
-/* ========================================
-   CONTEÚDO
-======================================== */
-
 .conteudo {
     flex: 1;
     min-width: 0;
     padding: 32px 40px;
     max-width: 1600px;
 }
-
-/* ========================================
-   CABEÇALHO
-======================================== */
 
 header {
     position: relative;
@@ -251,7 +221,6 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
-/* faixa quadriculada de largada */
 header::after {
     content: "";
     position: absolute;
@@ -284,10 +253,6 @@ header p {
     letter-spacing: 0.3em;
     text-transform: uppercase;
 }
-
-/* ========================================
-   BOTÕES
-======================================== */
 
 button {
     display: inline-flex;
@@ -334,10 +299,6 @@ button:active {
     transform: translateX(0);
     filter: brightness(0.9);
 }
-
-/* ========================================
-   SEÇÕES
-======================================== */
 
 main section {
     position: relative;
@@ -390,26 +351,17 @@ main section ul li {
     color: var(--text-secondary);
 }
 
-/* ========================================
-   FOCO / ACESSIBILIDADE
-======================================== */
-
 a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
 
-/* o clip-path corta outline, então o foco usa fundo e sombra interna */
 button:focus-visible {
     outline: none;
     background-color: #fff;
     color: var(--accent-dark);
     box-shadow: inset 0 0 0 3px var(--accent);
 }
-
-/* ========================================
-   DASHBOARD
-======================================== */
 
 .dashboard-header {
     margin-bottom: 26px;
@@ -425,6 +377,7 @@ button:focus-visible {
 .dashboard-card {
     position: relative;
     overflow: hidden;
+    container-type: inline-size;
 
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -438,7 +391,6 @@ button:focus-visible {
         background-color var(--transition);
 }
 
-/* listras diagonais decorativas */
 .dashboard-card::after {
     content: "";
     position: absolute;
@@ -474,10 +426,12 @@ button:focus-visible {
 
 .dashboard-card h3 {
     color: var(--text-primary);
-    font-size: 44px;
+    font-size: clamp(18px, 1.6vw, 32px);
+    font-size: clamp(18px, 12cqw, 40px);
     font-weight: 800;
     font-style: italic;
     letter-spacing: 0.01em;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
     margin: 8px 0 4px;
 }
@@ -524,10 +478,6 @@ button:focus-visible {
     font-variant-numeric: tabular-nums;
 }
 
-/* ========================================
-   CABEÇALHO DE SEÇÃO
-======================================== */
-
 .secao-header {
     display: flex;
     align-items: center;
@@ -540,10 +490,6 @@ button:focus-visible {
 .secao-header p {
     color: var(--text-secondary);
 }
-
-/* ========================================
-   FORMULÁRIOS
-======================================== */
 
 .formulario-container {
     background: var(--bg-secondary);
@@ -645,10 +591,6 @@ button:focus-visible {
     color: var(--text-primary);
 }
 
-/* ========================================
-   CARDS DE VEÍCULOS
-======================================== */
-
 .veiculos-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -671,7 +613,6 @@ button:focus-visible {
         background-color var(--transition);
 }
 
-/* número de fundo estilo "carenagem" */
 .veiculo-card::after {
     content: "";
     position: absolute;
@@ -764,7 +705,6 @@ button:focus-visible {
     border-radius: var(--radius-md);
 }
 
-/* botão de exclusão (cards e tabelas) */
 .btn-excluir {
     background: transparent;
     color: var(--danger);
@@ -775,10 +715,6 @@ button:focus-visible {
     background: var(--danger);
     color: #fff;
 }
-
-/* ========================================
-   ALERTAS DE MANUTENÇÃO
-======================================== */
 
 .alertas-manutencao {
     display: grid;
@@ -826,10 +762,6 @@ button:focus-visible {
     color: var(--text-secondary);
     font-size: 13px;
 }
-
-/* ========================================
-   TABELAS
-======================================== */
 
 .tabela-container {
     background: var(--bg-secondary);
@@ -920,25 +852,13 @@ button:focus-visible {
     font-size: 13px;
 }
 
-/* ========================================
-   CONFIGURAÇÕES / AJUSTES
-======================================== */
-
 #despesas .tabela-manutencoes {
     min-width: 900px;
 }
 
-/* ========================================
-   PÁGINAS (uma seção visível por vez)
-======================================== */
-
 main > section[hidden] {
     display: none;
 }
-
-/* ========================================
-   MOTORISTAS
-======================================== */
 
 .form-subtitulo {
     grid-column: 1 / -1;
@@ -1001,10 +921,6 @@ main > section[hidden] {
 .selo.neutro {
     color: var(--text-muted);
 }
-
-/* ========================================
-   GRÁFICO DE PIZZA
-======================================== */
 
 .grafico-section {
     margin-bottom: 26px;
@@ -1179,10 +1095,6 @@ main > section:not([hidden]) {
     margin-top: 10px;
 }
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
 @media (max-width: 1100px) {
     .dashboard-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -1332,4 +1244,283 @@ main > section:not([hidden]) {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+#estatisticas .dashboard-section {
+    margin-top: 26px;
+}
+
+.estat-legenda {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.estat-nota {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.estat-legenda .estat-nota {
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.chave {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    transform: skewX(-14deg);
+}
+
+.chave-despesa {
+    background: var(--accent);
+}
+
+.chave-manutencao {
+    background: var(--warning);
+}
+
+.grafico-mensal {
+    overflow-x: auto;
+}
+
+.grafico-mensal svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+}
+
+.eixo-linha {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.eixo-texto {
+    fill: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 11px;
+}
+
+.barra-area {
+    fill: transparent;
+}
+
+.barra-despesa {
+    fill: var(--accent);
+}
+
+.barra-manutencao {
+    fill: var(--warning);
+}
+
+.barra-grupo:hover .barra-area {
+    fill: rgba(255, 255, 255, 0.04);
+}
+
+.barra-grupo:hover .barra {
+    filter: brightness(1.2);
+}
+
+main section .ranking {
+    margin-top: 16px;
+}
+
+main section .ranking li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 6px 16px;
+
+    padding: 12px 16px;
+
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.ranking-nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-porcentagem {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.ranking-valor {
+    min-width: 110px;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-style: italic;
+}
+
+.ranking-barra {
+    grid-column: 1 / -1;
+    height: 6px;
+    background: var(--bg-primary);
+}
+
+.ranking-preenchimento {
+    display: block;
+    width: var(--largura, 0);
+    height: 100%;
+    background: var(--accent);
+}
+
+#estatisticas .tabela-manutencoes {
+    min-width: 640px;
+}
+
+#estatisticas .tabela-manutencoes th,
+#estatisticas .tabela-manutencoes td {
+    white-space: normal;
+    padding: 12px 10px;
+}
+
+#estatisticas .tabela-manutencoes th {
+    letter-spacing: 0.08em;
+}
+
+.filtro-periodo {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.filtro-periodo .campo {
+    min-width: 220px;
+}
+
+.resumo-cards {
+    margin-top: 26px;
+}
+
+.dashboard-card p.variacao {
+    font-weight: 600;
+}
+
+.dashboard-card p.variacao.sobe {
+    color: var(--danger);
+}
+
+.dashboard-card p.variacao.desce {
+    color: var(--success);
+}
+
+.seletor-motorista {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 6px;
+    padding: 8px 14px 8px 8px;
+
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+}
+
+.seletor-motorista:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    border-left-color: var(--accent);
+}
+
+.seletor-motorista:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.seletor-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 34px;
+
+    background: var(--accent);
+    color: #fff;
+
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.02em;
+
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.seletor-nome {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seletor-seta {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.seletor-motorista.vazio .seletor-avatar {
+    background: var(--border-strong);
+    color: var(--text-secondary);
+}
+
+.seletor-motorista.vazio .seletor-nome {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.seletor-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.backup-bloco {
+    margin-top: 26px;
+}
+
+#configuracoes .backup-resumo {
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+#configuracoes .backup-ultimo {
+    margin-top: 4px;
+}
+
+#configuracoes .backup-ultimo.alerta {
+    color: var(--warning);
+}
+
+#configuracoes .backup-bloco .form-acoes {
+    margin-bottom: 6px;
 }

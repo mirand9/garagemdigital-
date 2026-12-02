@@ -1,4 +1,3 @@
-
 const CHAVE_DESPESAS = "garagem_despesas";
 
 const formDespesa = document.getElementById("form-despesa");
@@ -75,8 +74,6 @@ function formatarMoedaDespesa(valor) {
     });
 }
 
-
-
 function carregarSelectDespesas() {
     const select = document.getElementById("despesa-veiculo");
 
@@ -98,8 +95,6 @@ function carregarSelectDespesas() {
         select.appendChild(opcao);
     });
 }
-
-
 
 function abrirFormularioDespesa() {
     formDespesa.reset();
@@ -132,7 +127,6 @@ document.getElementById("abrir-form-despesa")
 
 document.getElementById("cancelar-despesa")
     .addEventListener("click", fecharFormularioDespesa);
-
 
 formDespesa.addEventListener("submit", event => {
     event.preventDefault();
@@ -205,8 +199,6 @@ formDespesa.addEventListener("submit", event => {
     }
 });
 
-
-
 function editarDespesa(id) {
     const despesa = obterDespesas()
         .find(item => item.id === id);
@@ -229,8 +221,6 @@ function editarDespesa(id) {
     containerDespesa.classList.remove("hidden");
 }
 
-
-
 function excluirDespesa(id) {
     if (!confirm("Deseja excluir esta despesa?")) return;
 
@@ -245,8 +235,6 @@ function excluirDespesa(id) {
         atualizarDashboard();
     }
 }
-
-
 
 function renderizarDespesas() {
     const despesas = obterDespesas();
@@ -303,8 +291,6 @@ function renderizarDespesas() {
         corpoTabelaDespesas.appendChild(linha);
     });
 }
-
-
 
 carregarSelectDespesas();
 renderizarDespesas();

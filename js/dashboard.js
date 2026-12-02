@@ -52,9 +52,10 @@ function atualizarDashboard() {
 
     renderizarUltimasMovimentacoes(despesas, manutencoes);
     renderizarGrafico(despesas, manutencoes);
+    if (typeof renderizarEstatisticas === "function") {
+        renderizarEstatisticas(despesas, manutencoes);
+    }
 }
-
-
 
 const CORES_GRAFICO = [
     "#f01e2c", "#ffb020", "#e5e7eb", "#3b82f6", "#22c55e",

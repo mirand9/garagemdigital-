@@ -1,5 +1,3 @@
-
-
 const PAGINA_PADRAO = "inicio";
 
 const paginas = Array.from(document.querySelectorAll("main > section"));
@@ -36,7 +34,6 @@ function mostrarPagina(id) {
 window.addEventListener("hashchange", () => {
     mostrarPagina(paginaDaUrl());
 });
-
 
 document.getElementById("adicionar-veiculo")
     .addEventListener("click", () => {
