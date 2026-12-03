@@ -1503,24 +1503,3 @@ main section .ranking li {
     opacity: 0;
     cursor: pointer;
 }
-
-.backup-bloco {
-    margin-top: 26px;
-}
-
-#configuracoes .backup-resumo {
-    color: var(--text-primary);
-    font-variant-numeric: tabular-nums;
-}
-
-#configuracoes .backup-ultimo {
-    margin-top: 4px;
-}
-
-#configuracoes .backup-ultimo.alerta {
-    color: var(--warning);
-}
-
-#configuracoes .backup-bloco .form-acoes {
-    margin-bottom: 6px;
-}

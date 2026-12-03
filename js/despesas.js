@@ -175,6 +175,8 @@ formDespesa.addEventListener("submit", event => {
     }
 
     const despesas = obterDespesas();
+    const veiculoDaDespesa = obterVeiculos().find(item => item.id === veiculoId);
+    const motoristaAtual = veiculoDaDespesa ? veiculoDaDespesa.motoristaId || "" : "";
 
     if (id) {
         const indice = despesas.findIndex(item => item.id === id);
@@ -184,8 +186,17 @@ formDespesa.addEventListener("submit", event => {
             return;
         }
 
+        const anterior = despesas[indice];
+
+        if (anterior.veiculoId !== veiculoId) {
+            despesa.motoristaId = motoristaAtual;
+        } else if ("motoristaId" in anterior) {
+            despesa.motoristaId = anterior.motoristaId;
+        }
+
         despesas[indice] = despesa;
     } else {
+        despesa.motoristaId = motoristaAtual;
         despesas.push(despesa);
     }
 

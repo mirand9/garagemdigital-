@@ -127,6 +127,11 @@ formulario.addEventListener("submit", event => {
             alert("Veículo não encontrado.");
             return;
         }
+
+        if ((veiculos[indice].motoristaId || "") !== (veiculo.motoristaId || "")) {
+            fixarMotoristaNosRegistros(id, veiculos[indice].motoristaId);
+        }
+
         veiculos[indice] = veiculo;
     } else {
         veiculos.push(veiculo);
@@ -262,6 +267,27 @@ function criarSeletorMotorista(veiculo) {
     return bloco;
 }
 
+function fixarMotoristaNosRegistros(veiculoId, motoristaId) {
+    const listas = [
+        [obterDespesas, salvarDespesas],
+        [obterManutencoes, salvarManutencoes]
+    ];
+
+    listas.forEach(([obter, salvar]) => {
+        const lista = obter();
+        let alterou = false;
+
+        lista.forEach(item => {
+            if (item.veiculoId === veiculoId && !("motoristaId" in item)) {
+                item.motoristaId = motoristaId || "";
+                alterou = true;
+            }
+        });
+
+        if (alterou) salvar(lista);
+    });
+}
+
 function atribuirMotorista(veiculoId, motoristaId) {
     if (motoristaId && typeof avisoCnhMotorista === "function") {
         const aviso = avisoCnhMotorista(motoristaId);
@@ -276,6 +302,10 @@ function atribuirMotorista(veiculoId, motoristaId) {
     const veiculo = veiculos.find(item => item.id === veiculoId);
 
     if (!veiculo) return;
+
+    if ((veiculo.motoristaId || "") !== (motoristaId || "")) {
+        fixarMotoristaNosRegistros(veiculoId, veiculo.motoristaId);
+    }
 
     veiculo.motoristaId = motoristaId;
 

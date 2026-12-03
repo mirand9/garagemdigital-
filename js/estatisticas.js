@@ -352,15 +352,18 @@ function renderizarGastoPorMotorista(despesas, manutencoes) {
     const motoristas = lerLista("garagem_motoristas");
     const mapa = new Map();
 
-    const nomeDoMotorista = veiculoId => {
-        const veiculo = veiculos.find(item => item.id === veiculoId);
+    const nomeDoMotorista = registro => {
+        const veiculo = veiculos.find(item => item.id === registro.veiculoId);
 
         if (!veiculo) return "Veículo removido";
-        if (!veiculo.motoristaId) return "Sem motorista";
 
-        const motorista = motoristas.find(
-            item => item.id === veiculo.motoristaId
-        );
+        const motoristaId = "motoristaId" in registro
+            ? registro.motoristaId
+            : veiculo.motoristaId;
+
+        if (!motoristaId) return "Sem motorista";
+
+        const motorista = motoristas.find(item => item.id === motoristaId);
 
         return motorista ? motorista.nome : "Sem motorista";
     };
@@ -370,7 +373,7 @@ function renderizarGastoPorMotorista(despesas, manutencoes) {
 
         if (!Number.isFinite(valor) || valor <= 0) return;
 
-        const nome = nomeDoMotorista(item.veiculoId);
+        const nome = nomeDoMotorista(item);
         mapa.set(nome, (mapa.get(nome) || 0) + valor);
     });
 

@@ -221,6 +221,7 @@ formularioManutencao.addEventListener("submit", event => {
     }
 
     const manutencoes = obterManutencoes();
+    const motoristaAtual = veiculo.motoristaId || "";
 
     if (id) {
         const indice = manutencoes.findIndex(item => item.id === id);
@@ -230,12 +231,30 @@ formularioManutencao.addEventListener("submit", event => {
             return;
         }
 
+        const anterior = manutencoes[indice];
+
+        if (anterior.veiculoId !== veiculoId) {
+            manutencao.motoristaId = motoristaAtual;
+        } else if ("motoristaId" in anterior) {
+            manutencao.motoristaId = anterior.motoristaId;
+        }
+
         manutencoes[indice] = manutencao;
     } else {
+        manutencao.motoristaId = motoristaAtual;
         manutencoes.push(manutencao);
     }
 
     if (!salvarManutencoes(manutencoes)) return;
+
+    if (quilometragem > Number(veiculo.quilometragem || 0)) {
+        veiculo.quilometragem = quilometragem;
+        salvarVeiculos(veiculos);
+
+        if (typeof renderizarVeiculos === "function") {
+            renderizarVeiculos();
+        }
+    }
 
     fecharFormularioManutencao();
     renderizarManutencoes();
